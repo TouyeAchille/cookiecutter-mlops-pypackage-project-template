@@ -82,3 +82,9 @@ repos:
     #rev: v8.30.0
     #hooks:
      # - id: gitleaks
+
+  # linter yaml file
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
