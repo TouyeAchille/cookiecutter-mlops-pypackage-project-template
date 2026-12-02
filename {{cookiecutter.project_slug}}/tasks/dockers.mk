@@ -13,7 +13,7 @@ COMPOSE = $(DOCKER_COMPOSE) --env-file "$(ENV_FILE)"
 .PHONY: compose-config compose-up compose-ps compose-logs compose-stop \
         compose-start compose-restart compose-down compose-reset compose-build compose-pull compose-exec
 
-.PHONY: docker-ps docker-stop docker-rm-all docker-prune
+.PHONY: docker-ps docker-stop docker-rm-all docker-prune docker-inspect docker-logs docker-exec docker-top
 
 # ============================================================
 # Docker Compose commands
@@ -72,14 +72,19 @@ compose-exec: isset-ENV_FILE isset-SERVICE isset-COMMAND
 	@test -n "$(COMMAND)" || { echo "COMMAND must not be empty." >&2; exit 2; }
 	$(COMPOSE) exec "$(SERVICE)" $(COMMAND)
 
-# ===============================================
-# Equivalent Docker commands without Compose
-# ==============================================
 
+# ==================================================================
+# Equivalent Docker commands without depend docker-compose yaml file
+# ==================================================================
 # status
 docker-ps:
 	@echo "Listing active containers..."
 	docker ps
+
+# status
+docker-ps-all:
+	@echo "Listing all containers..."
+	docker ps -a
 
 docker-stop: isset-CONTAINER_NAME
 	@echo "Stopping specific containers..."
@@ -88,6 +93,10 @@ docker-stop: isset-CONTAINER_NAME
 docker-rm-all:
 	@echo "Remove one or more active containers..."
 	docker rm -f CONTAINER $(shell docker ps -q)
+
+docker-rm: isset-CONTAINER_NAME
+	@echo "Removing specific containers..."
+	docker rm -f $(CONTAINER_NAME)
 
 docker-prune:
 	@echo "Removing unused Docker resources..."
