@@ -9,5 +9,8 @@
   "version": "0.1.0",
   "description": "A short description of the project.",
   "year": 2026,
-  "mlflow_version" : "3.18.0"
+  "mlflow_version" : "3.18.0",
+  "github_owner": "Your GitHub Username or Organization Name",
+  "default_branch": "main",
+  "github_repo_visibility": "public"
 }

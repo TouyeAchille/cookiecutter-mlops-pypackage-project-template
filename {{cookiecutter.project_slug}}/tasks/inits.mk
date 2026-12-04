@@ -41,7 +41,6 @@ init-github-rulesets:
 	done
 
 
-
 init: init-git init-github-repo init-github-push init-github-rulesets  #init-github-pages
 	@echo "Project initialized successfully."
 
