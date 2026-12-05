@@ -27,17 +27,22 @@ init-github-push:
 # Initialize the GitHub Pages (docs).
 init-github-pages:
 	# NOTE: to be done after gh-pages branch is created by Github Actions
-	gh api -X "POST" "/repos/$(GITHUB_OWNER)/$(GITHUB_REPOSITORY)/pages" \
-		--input=.github/gh-pages/config.json
+	gh api \
+	   --method POST \
+	   -H "Accept: application/vnd.github+json" \
+	   "/repos/$(GITHUB_OWNER)/$(GITHUB_REPOSITORY)/pages" \
+	  --input=.github/gh-pages/config.json
 
 
 # Initialize the GitHub Rulesets (rules).
 init-github-rulesets:
 	@for file in .github/rulesets/*.json; do \
 		echo "Creating ruleset from $$file..."; \
-		gh api --method POST -H "Accept: application/vnd.github+json" \
-			/repos/$(GITHUB_OWNER)/$(GITHUB_REPOSITORY)/rulesets \
-			--input="$$file"; \
+		gh api \
+		   --method POST \
+		   -H "Accept: application/vnd.github+json" \
+		   "/repos/$(GITHUB_OWNER)/$(GITHUB_REPOSITORY)/rulesets" \
+		   --input="$$file"; \
 	done
 
 

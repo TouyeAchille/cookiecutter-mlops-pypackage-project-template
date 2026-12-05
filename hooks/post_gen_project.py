@@ -3,10 +3,10 @@
 from pathlib import Path
 
 
-for directory in ("mlruns"):
+for directory in ("mlruns",):
     Path(directory).mkdir(parents=True, exist_ok=True)
 
-for file in ("mlflow.db"):
+for file in ("mlflow.db",):
     Path(file).touch(exist_ok=True)
 
 print("MLOps Python Package Template generation completed.")
